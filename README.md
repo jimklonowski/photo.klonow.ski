@@ -36,6 +36,7 @@ The choice is kept in a cookie so the server renders the page the way it was lef
 | `pnpm check` | Lint, typecheck and tests |
 | `pnpm build` | Restores and verifies the pinned editor, then builds for Cloudflare Workers |
 | `pnpm preview` | Builds, then runs the Worker locally with wrangler (http://localhost:8787) |
+| `pnpm og` | Redraws the link-preview picture, `public/og/home.png` |
 | `pnpm update:photocraft` | Installs the latest stable PhotoCraft web release and pins it |
 | `pnpm verify:photocraft` | Checks every file in `public/editor/` against the pin |
 | `pnpm deploy` | Checks, builds and deploys |
@@ -147,8 +148,8 @@ The ArtCraft name, wordmark and logos are trademarks, under a separate brand lic
   removed from modified versions; this is not one. If the editor is ever patched or rebuilt
   here, its ArtCraft marks have to go and it can no longer be presented as ArtCraft's.
 - The page around the editor uses **no ArtCraft logo**. It names PhotoCraft and the ArtCraft
-  team in plain text, to say whose software this is. The favicon and the portal's logo are this
-  site's own drawing.
+  team in plain text, to say whose software this is. The favicon, the portal's logo and the
+  link-preview picture are this site's own drawing, and none shows a screenshot of the editor.
 - The site's **name and address are its own** (`photo.klonow.ski`), not upstream's.
 - The About dialog says the site is **independently hosted** and not operated, sponsored or
   endorsed by the ArtCraft team, and carries upstream's own disclaimer that neither PhotoCraft
@@ -158,6 +159,16 @@ Keep those four true when changing the page.
 
 This repository's own code (the page, the installer) is separate from PhotoCraft and is not
 covered by its license.
+
+## Link preview
+
+A link to the site shows a card: the title, a line of description and a 1200 by 630 picture.
+`app/app.vue` sets the tags with the layer's `useSuiteCard()`; `scripts/make-og.mjs` draws the
+picture with `@klonowski/base/card` (the suite's frame, the site's mark, the words) and writes
+`public/og/home.png`, which is committed. Run `pnpm og` after changing the script or the words,
+and after a release of the base layer that changes the violet accent: the picture is a file and
+does not follow the theme by itself. `fontkit` and `sharp` are dev dependencies for this script
+only.
 
 ## Deploying
 

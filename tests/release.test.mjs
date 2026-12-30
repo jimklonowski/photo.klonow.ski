@@ -156,3 +156,11 @@ test('the pinned release fits the host', () => {
     assert.ok(lock.files[needed], `${needed} is missing from the release`)
   }
 })
+
+test('the link-preview picture is there, and the size the tags say', () => {
+  // public/og/home.png, drawn by `pnpm og`; app/app.vue points the page's tags at it.
+  const png = readFileSync(new URL('../public/og/home.png', import.meta.url))
+  assert.equal(png.toString('latin1', 1, 4), 'PNG')
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630])
+  assert.match(read('app/app.vue'), /image: '\/og\/home\.png'/)
+})
