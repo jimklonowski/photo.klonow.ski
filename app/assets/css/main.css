@@ -1,0 +1,19 @@
+/* Every suite app's stylesheet starts with these three lines, in this order: the theme's tokens
+   are Tailwind `@theme` declarations, and those only make utilities in the stylesheet that
+   imports Tailwind. Anything of this app's own goes below them. */
+@import "tailwindcss";
+@import "@nuxt/ui";
+@import "@klonowski/base/theme.css";
+
+/* The page is the editor: it runs the full width of the window, and so does the bar above it. */
+:root, .dark, [data-accent] {
+  --ui-container: 100%;
+}
+
+/* One screen, never a scrolling page: the editor pans and zooms its own canvas, and a page that
+   also scrolled would take the wheel and the two-finger drag away from it. */
+html, body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}

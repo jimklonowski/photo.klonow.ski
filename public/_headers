@@ -1,0 +1,40 @@
+# Headers for the editor's files (public/editor/, PhotoCraft's web release). Cloudflare answers a
+# static file without running the Worker, so these cannot be route rules: they have to be here.
+# The build adds Nuxt's own rules (its hashed files under /_nuxt/) after this.
+#
+# The rules follow upstream's hosting guide (public/editor/HOSTING.md, "Required server settings").
+# Two things in it need no rule on Cloudflare: `.wasm` is served as application/wasm already, and
+# a file with no rule here is sent with `max-age=0, must-revalidate`, which is what the guide asks
+# for index.html, app/photocraft-web.js, app/parts.txt and the snippets (their names stay the same
+# from release to release). PhotoCraft does not use SharedArrayBuffer, so there are no
+# Cross-Origin-Opener-Policy or Cross-Origin-Embedder-Policy headers either.
+
+/editor/*
+  X-Content-Type-Options: nosniff
+
+# The files whose names carry a hash of their contents: kept for good. Only these two patterns,
+# so a file that keeps its name can never be caught by them: the boot module (.js and .wasm) and
+# the parts of the editor's WebAssembly. (app/photocraft-web.js has no dash after `web`.)
+# scripts/photocraft.mjs refuses a release in which a file these match has no hash in its name.
+/editor/photocraft-web-boot-*
+  Cache-Control: public, max-age=31536000, immutable
+
+# The parts are gzip already and the page inflates them itself, so they go out byte for byte:
+# named as plain bytes, which Cloudflare does not compress a second time.
+/editor/app/photocraft-web-*
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Type: application/octet-stream
+
+# The notices have no file extension (or one a browser may not show), so they would be offered as
+# downloads. They are text, and the About dialog links to them to be read.
+/editor/LICENSE-MIT
+  Content-Type: text/plain; charset=utf-8
+
+/editor/LICENSE-APACHE
+  Content-Type: text/plain; charset=utf-8
+
+/editor/NOTICE
+  Content-Type: text/plain; charset=utf-8
+
+/editor/ATTRIBUTION.md
+  Content-Type: text/plain; charset=utf-8
