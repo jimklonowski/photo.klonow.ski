@@ -1,10 +1,10 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "photo-klonow-ski",
+  "name": "photocraft-klonow-ski",
   "account_id": "82c809bb82b0eeaa8d0a77282865a43d",
   // Kept equal to nuxt.config.ts compatibilityDate.
   "compatibility_date": "2026-10-01",
-  // The site lives only on photo.klonow.ski (a dashboard-attached custom domain). Without
+  // The site lives only on photocraft.klonow.ski (a dashboard-attached custom domain). Without
   // these, wrangler re-enables the *.workers.dev twin on every deploy: a second origin outside the
   // zone's WAF rules. preview_urls covers version-preview subdomains the same way.
   "workers_dev": false,

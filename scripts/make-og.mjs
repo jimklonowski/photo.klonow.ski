@@ -46,7 +46,7 @@ const body = mark(MARK.x, MARK.y, MARK.size)
   + setText(mono, TITLE, { x: CARD_LEFT, y: 350, size: fitSize(mono, TITLE, 104, COLUMN), fill: color('hi') })
   + LINES.map((line, i) => setText(mono, line, { x: CARD_LEFT, y: 414 + i * 44, size: fitSize(mono, LINES[0], 32, COLUMN), fill: color('dim') })).join('')
 
-const svg = suiteCard({ name: 'photo', color, foot: 'Independently hosted \u00B7 nothing leaves your device', body })
+const svg = suiteCard({ name: 'photocraft', color, foot: 'Independently hosted \u00B7 nothing leaves your device', body })
 
 mkdirSync(here('public/og/'), { recursive: true })
 const size = await writeCard(svg, here('public/og/home.png'))

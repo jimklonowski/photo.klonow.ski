@@ -1,9 +1,10 @@
 // Where PhotoCraft comes from, and where this site keeps it. The version is not here: it is the
 // pin in photocraft.lock.json, which nuxt.config.ts passes to the page as runtime config.
 
-/** This site's subdomain: photo.klonow.ski. The site's own name, on purpose not upstream's: the
- *  address says whose site it is, and the page says whose software it runs. */
-export const SITE_ID = 'photo'
+/** This site's subdomain: photocraft.klonow.ski. The product's name under the suite's own
+ *  domain: the address says what runs here, and the page says who makes it and that this site is
+ *  not theirs. */
+export const SITE_ID = 'photocraft'
 
 /** The editor's address on this site: upstream's release, unpacked into public/editor/. The
  *  trailing slash matters: the release's page asks for every file relative to its own address. */

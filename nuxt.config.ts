@@ -1,4 +1,4 @@
-// photo.klonow.ski: PhotoCraft, the open-source image editor, hosted for the browser.
+// photocraft.klonow.ski: PhotoCraft, the open-source image editor, hosted for the browser.
 //
 // The editor is upstream's own WebAssembly build, unpacked into public/editor/ by
 // scripts/photocraft.mjs and served as static files; this app is only the page around it.

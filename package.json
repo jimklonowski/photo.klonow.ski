@@ -1,7 +1,7 @@
 {
-  "name": "photo-klonow-ski",
+  "name": "photocraft-klonow-ski",
   "version": "2026.12.30c",
-  "description": "photo.klonow.ski: an independently hosted instance of PhotoCraft, the open-source image editor, running entirely in the browser.",
+  "description": "photocraft.klonow.ski: an independently hosted instance of PhotoCraft, the open-source image editor, running entirely in the browser.",
   "author": "Jim Klonowski <jim@jimklonowski.com>",
   "private": true,
   "type": "module",

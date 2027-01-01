@@ -103,7 +103,7 @@ const aboutOpen = ref(false)
 // Whether the bar is up. A cookie, not localStorage: the server then renders the page the way
 // the reader left it, instead of drawing the bar and taking it away again. Read once into a ref
 // of the page's own, as the layer does for the mode (useSuiteTheme).
-const barCookie = useCookie<'shown' | 'hidden'>('photo-bar', {
+const barCookie = useCookie<'shown' | 'hidden'>('photocraft-bar', {
   maxAge: 60 * 60 * 24 * 365,
   sameSite: 'lax',
   path: '/'

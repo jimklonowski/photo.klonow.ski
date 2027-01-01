@@ -1,4 +1,4 @@
-# photo.klonow.ski
+# photocraft.klonow.ski
 
 [PhotoCraft](https://github.com/storytold/photocraft), the open-source image editor by the
 ArtCraft team, hosted for the browser. This is an independently hosted instance: it serves
@@ -127,7 +127,7 @@ goes to this site's own origin. Nothing else is contacted.
 - **Storage.** PhotoCraft keeps its preferences in `localStorage` and its presets in IndexedDB,
   in the visitor's browser. The page sets three cookies of its own: `suite-mode` and
   `suite-scale` (the suite's dark/paper and text size, shared across klonow.ski) and
-  `photo-bar` (whether the bar is shown).
+  `photocraft-bar` (whether the bar is shown).
 - **This site's own.** No advertising, no analytics, no tracking scripts; the base layer
   configures none. Fonts and icons are bundled at build time. Cloudflare sees ordinary requests
   for the page and the files, as any host does (`observability` in `wrangler.jsonc` keeps the
@@ -150,7 +150,11 @@ The ArtCraft name, wordmark and logos are trademarks, under a separate brand lic
 - The page around the editor uses **no ArtCraft logo**. It names PhotoCraft and the ArtCraft
   team in plain text, to say whose software this is. The favicon, the portal's logo and the
   link-preview picture are this site's own drawing, and none shows a screenshot of the editor.
-- The site's **name and address are its own** (`photo.klonow.ski`), not upstream's.
+- The site's **address is the product's name under this suite's own domain**
+  (`photocraft.klonow.ski`): it says what runs here, and `klonow.ski` says whose site it is.
+  It does not use the ArtCraft name, which the brand license keeps out of any other domain.
+  That license does not list PhotoCraft among its marks, but the product's name may still be
+  the ArtCraft Team's to control: this is the point to revisit if they ask.
 - The About dialog says the site is **independently hosted** and not operated, sponsored or
   endorsed by the ArtCraft team, and carries upstream's own disclaimer that neither PhotoCraft
   nor this site is affiliated with or endorsed by Adobe.
@@ -180,15 +184,15 @@ other binding.
 pnpm deploy   # check, build, wrangler deploy
 ```
 
-The first deploy creates the Worker `photo-klonow-ski`; attach the custom domain
-`photo.klonow.ski` to it in the dashboard, as the other apps have theirs. `workers_dev` and
+The first deploy creates the Worker `photocraft-klonow-ski`; attach the custom domain
+`photocraft.klonow.ski` to it in the dashboard, as the other apps have theirs. `workers_dev` and
 `preview_urls` are off, so the site exists on that domain only. `compatibility_date` in
 `wrangler.jsonc` and `compatibilityDate` in `nuxt.config.ts` are kept equal.
 
 To check a build before deploying: `pnpm preview`, open http://localhost:8787, open an image,
 export it. `pnpm exec wrangler deploy --dry-run` builds the upload without sending it.
 
-The portal lists the app: `shared/utils/suiteApps.ts` and `public/logos/photo.svg` in
+The portal lists the app: `shared/utils/suiteApps.ts` and `public/logos/photocraft.svg` in
 [portal.klonow.ski](https://github.com/jimklonowski/portal.klonow.ski).
 
 ## The base layer
